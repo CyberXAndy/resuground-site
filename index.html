@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FactGuard — Tailor resumes with AI. Invent nothing.</title>
+  <meta name="description" content="FactGuard is an LLM API that tailors resume bullets to a job description without inventing facts, plus an eval harness that detects hallucinated numbers, tools, employers, titles, and dates." />
+  <meta name="author" content="Andy Behbood" />
+  <meta name="theme-color" content="#07070d" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FactGuard — Tailor resumes with AI. Invent nothing." />
+  <meta property="og:description" content="An LLM API that tailors resume bullets to a job description without inventing facts, with an eval harness that catches hallucinated claims." />
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FactGuard: a resume bullet with invented facts struck out" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FactGuard — Tailor resumes with AI. Invent nothing." />
+  <meta name="twitter:description" content="Grounded resume tailoring and hallucination detection. Try the live in-browser demo." />
+  <meta name="twitter:image" content="assets/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg" aria-hidden="true">
+    <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+    <div class="grid"></div>
+  </div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="FactGuard home">
+        <img src="favicon.svg" alt="" width="28" height="28" />
+        <span>FactGuard</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#demo">Live demo</a></li>
+          <li><a href="#evals">Evals</a></li>
+          <li><a href="#api">API</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/CyberXAndy/factguard" target="_blank" rel="noopener">
+        <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="dot"></span> Open source · Grounded generation · Hallucination evals</p>
+        <h1 class="reveal">Tailor every bullet.<br /><span class="grad-text">Invent nothing.</span></h1>
+        <p class="lede reveal">FactGuard is an LLM API that rewrites resume bullets to fit a job description while keeping every number, tool, employer, title, and date true to the original. Its eval harness measures exactly how often a model makes things up.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-primary" href="#demo">Try the live demo <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/CyberXAndy/factguard" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <ul class="hero-facts reveal" aria-label="Highlights">
+          <li><strong>3</strong><span>endpoints</span></li>
+          <li><strong>7</strong><span>claim types checked</span></li>
+          <li><strong>0</strong><span>servers needed for this demo</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="Animated example of FactGuard striking out invented facts">
+        <div class="glass hero-card">
+          <div class="card-top">
+            <span class="pill pill-muted">Original</span>
+          </div>
+          <p class="mono-sm muted">Automated ops reporting with Python for a team of four.</p>
+          <div class="card-top mt">
+            <span class="pill pill-warn">LLM rewrite</span>
+            <span class="scan" aria-hidden="true"></span>
+          </div>
+          <p class="hero-line" id="hero-line">
+            Led a team of <span class="fab" data-tag="unsupported number">12</span> at <span class="fab" data-tag="unsupported employer">Google</span>, automating ops reporting with Python and <span class="fab" data-tag="unsupported tool">Kubernetes</span> to boost revenue <span class="fab" data-tag="unsupported metric">40%</span>.
+          </p>
+          <div class="card-top mt">
+            <span class="pill pill-ok">FactGuard</span>
+            <span class="score-chip" id="hero-score">grounding 20%</span>
+          </div>
+          <p class="hero-fixed" id="hero-fixed">Automated ops reporting in Python for a four-person team, freeing analysts for higher-value work.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section wrap" id="how">
+      <div class="section-head reveal">
+        <p class="kicker">How it works</p>
+        <h2>Generation you can audit, in three calls.</h2>
+        <p class="muted">Every rewrite is checked claim by claim against the source bullet before it ever reaches a resume.</p>
+      </div>
+      <div class="steps">
+        <article class="glass step reveal">
+          <span class="step-n">01</span>
+          <h3>Tailor</h3>
+          <p>Send your original bullets and a job description to <code>POST /v1/tailor</code>. The model reframes wording and emphasis toward the role, under a strict no-new-facts contract.</p>
+        </article>
+        <article class="glass step reveal">
+          <span class="step-n">02</span>
+          <h3>Verify</h3>
+          <p><code>POST /v1/verify</code> extracts every factual claim from the rewrite — numbers, metrics, money, dates, tools, titles, employers — and flags anything the original does not support.</p>
+        </article>
+        <article class="glass step reveal">
+          <span class="step-n">03</span>
+          <h3>Evaluate</h3>
+          <p><code>factguard eval</code> runs the detector over a labeled set of planted fabrications and reports precision, recall, and F1, so you can compare models and prompts with numbers.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section class="section wrap" id="demo">
+      <div class="section-head reveal">
+        <p class="kicker">Live demo</p>
+        <h2>Catch invented facts, right in your browser.</h2>
+        <p class="muted">Instant mode runs the rule-based checker locally. AI mode downloads a small open model through WebGPU, tailors your bullet, and lets FactGuard audit the result. Nothing you type leaves this page.</p>
+      </div>
+
+      <div class="glass demo reveal">
+        <div class="demo-bar">
+          <div class="seg" role="tablist" aria-label="Demo mode">
+            <button role="tab" id="tab-instant" aria-selected="true" aria-controls="demo-panel" data-mode="instant">⚡ Instant mode</button>
+            <button role="tab" id="tab-ai" aria-selected="false" aria-controls="demo-panel" data-mode="ai">✨ AI mode</button>
+          </div>
+          <div class="examples" role="group" aria-label="Load an example" id="example-chips"></div>
+        </div>
+
+        <div class="demo-grid" id="demo-panel" role="tabpanel" aria-labelledby="tab-instant">
+          <div class="demo-inputs">
+            <label class="field">
+              <span class="field-label">Original bullet <em>source of truth</em></span>
+              <textarea id="in-original" rows="3" spellcheck="false"></textarea>
+            </label>
+
+            <div class="ai-only" hidden>
+              <label class="field">
+                <span class="field-label">Job description</span>
+                <textarea id="in-jd" rows="4" spellcheck="false"></textarea>
+              </label>
+              <div class="ai-controls">
+                <label class="field field-inline">
+                  <span class="field-label">Model</span>
+                  <select id="model-select">
+                    <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen2.5 0.5B Instruct (smaller, faster)</option>
+                    <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 3.2 1B Instruct (better quality)</option>
+                  </select>
+                </label>
+                <button class="btn btn-primary" id="btn-tailor" type="button">Tailor with AI</button>
+              </div>
+              <div class="progress" id="ai-progress" hidden>
+                <div class="progress-track"><div class="progress-fill" id="ai-progress-fill"></div></div>
+                <p class="progress-text" id="ai-progress-text" aria-live="polite">Preparing…</p>
+              </div>
+              <p class="notice" id="ai-notice" role="status" hidden></p>
+            </div>
+
+            <label class="field">
+              <span class="field-label" id="rewrite-label">Rewritten bullet <em>edit me</em></span>
+              <textarea id="in-rewritten" rows="3" spellcheck="false"></textarea>
+            </label>
+          </div>
+
+          <div class="demo-output" aria-live="polite">
+            <div class="gauge-wrap">
+              <svg class="gauge" viewBox="0 0 120 120" role="img" aria-labelledby="gauge-title">
+                <title id="gauge-title">Grounding score</title>
+                <defs>
+                  <linearGradient id="g-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#22d3ee" />
+                    <stop offset="100%" stop-color="#a78bfa" />
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="50" class="gauge-bg" />
+                <circle cx="60" cy="60" r="50" class="gauge-fg" id="gauge-fg" />
+              </svg>
+              <div class="gauge-label">
+                <strong id="gauge-value">—</strong>
+                <span>grounded</span>
+              </div>
+            </div>
+            <p class="verdict" id="verdict">Paste a bullet to check it.</p>
+            <div class="rendered" id="rendered" aria-label="Rewritten bullet with claims highlighted"></div>
+            <div class="legend" aria-hidden="true">
+              <span><i class="sw sw-ok"></i>supported</span>
+              <span><i class="sw sw-bad"></i>not in original</span>
+            </div>
+            <ul class="claims" id="claims"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVALS -->
+    <section class="section wrap" id="evals">
+      <div class="section-head reveal">
+        <p class="kicker">Eval results</p>
+        <h2>Measured, not promised.</h2>
+        <p class="muted">These numbers are computed live in your browser by running the Instant checker over a bundled set of <span id="eval-n">30</span> synthetic bullet pairs with hand-labeled planted fabrications — including hard cases it is expected to miss. It is the same scoring <code>factguard eval</code> reports.</p>
+      </div>
+
+      <div class="evals">
+        <div class="metric-cards">
+          <div class="glass metric reveal"><span class="metric-k">Precision</span><strong data-metric="precision">—</strong><span class="metric-sub">flags that were real fabrications</span></div>
+          <div class="glass metric reveal"><span class="metric-k">Recall</span><strong data-metric="recall">—</strong><span class="metric-sub">planted fabrications caught</span></div>
+          <div class="glass metric reveal"><span class="metric-k">F1</span><strong data-metric="f1">—</strong><span class="metric-sub">harmonic mean</span></div>
+        </div>
+
+        <div class="eval-grid">
+          <div class="glass reveal bars-card">
+            <h3>Recall by claim type</h3>
+            <ul class="bars" id="eval-bars"></ul>
+          </div>
+          <div class="terminal reveal" aria-label="factguard eval output">
+            <div class="term-top"><i></i><i></i><i></i><span>factguard eval</span></div>
+            <pre id="eval-term"><code>$ factguard eval --set demo-synthetic
+running…</code></pre>
+          </div>
+        </div>
+
+        <details class="glass misses reveal">
+          <summary>See where the rule-based checker gets it wrong</summary>
+          <ul id="eval-misses"></ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- API -->
+    <section class="section wrap" id="api">
+      <div class="section-head reveal">
+        <p class="kicker">API</p>
+        <h2>Drop it into any pipeline.</h2>
+        <p class="muted">A small HTTP API you run yourself. The examples assume a local server on port 8000.</p>
+      </div>
+
+      <div class="api-grid">
+        <ul class="endpoints reveal">
+          <li class="glass"><span class="verb post">POST</span><code>/v1/tailor</code><p>Rewrite bullets for a job description without adding facts.</p></li>
+          <li class="glass"><span class="verb post">POST</span><code>/v1/verify</code><p>Check a rewrite against its source and list unsupported claims.</p></li>
+          <li class="glass"><span class="verb get">GET</span><code>/health</code><p>Liveness check for deploys and load balancers.</p></li>
+        </ul>
+
+        <div class="code-card reveal">
+          <div class="code-tabs" role="tablist" aria-label="Code language">
+            <button role="tab" aria-selected="true" data-lang="curl" id="code-tab-curl" aria-controls="code-panel">curl</button>
+            <button role="tab" aria-selected="false" data-lang="python" id="code-tab-python" aria-controls="code-panel">Python</button>
+            <button role="tab" aria-selected="false" data-lang="js" id="code-tab-js" aria-controls="code-panel">JavaScript</button>
+            <button class="copy" id="copy-btn" type="button" aria-label="Copy code">Copy</button>
+          </div>
+          <pre id="code-panel" role="tabpanel" tabindex="0"><code id="code-block"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="glass cta-band reveal">
+        <h2>Ship AI features that tell the truth.</h2>
+        <p class="muted">Clone the repo, run the eval, and see how your model scores.</p>
+        <div class="cta-row center">
+          <a class="btn btn-primary" href="https://github.com/CyberXAndy/factguard" target="_blank" rel="noopener">Star on GitHub</a>
+          <a class="btn btn-ghost" href="#demo">Back to the demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><img src="favicon.svg" alt="" width="22" height="22" /><span>FactGuard</span></a>
+      <p>Built by Andy Behbood</p>
+      <a href="https://github.com/CyberXAndy/factguard" target="_blank" rel="noopener">github.com/CyberXAndy/factguard</a>
+    </div>
+  </footer>
+</body>
+</html>
