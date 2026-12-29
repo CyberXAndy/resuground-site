@@ -1,4 +1,4 @@
-import { verify, highlight, CLAIM_LABELS } from './checker.js';
+import { verify, highlight, extractClaims, CLAIM_LABELS } from './checker.js';
 import { EXAMPLES } from './examples.js';
 
 const $ = (id) => document.getElementById(id);
@@ -10,6 +10,44 @@ let ai = null; // lazily imported ./ai.js
 let gpu = null; // cached WebGPU detection result
 let instantText = ''; // Instant-mode rewrite, kept while AI mode is open
 
+const VERDICTS = {
+  idle: 'Awaiting input',
+  grounded: 'Grounded',
+  partial: 'Partly grounded',
+  invented: 'Invented facts',
+};
+
+/** Big verdict stamp. Re-plays the stamp animation only when the verdict changes. */
+function setStamp(kind) {
+  const stamp = $('verdict-stamp');
+  if (!stamp) return;
+  stamp.textContent = VERDICTS[kind];
+  if (stamp.dataset.verdict === kind) return;
+  stamp.dataset.verdict = kind;
+  stamp.classList.remove('stamped');
+  if (kind !== 'idle') {
+    void stamp.offsetWidth; // restart the CSS animation
+    stamp.classList.add('stamped');
+  }
+}
+
+/** Receipts: the original bullet with the evidence it actually contains highlighted. */
+function setReceipt(original, claims, unsupported) {
+  const src = $('receipt-source');
+  const total = $('receipt-total');
+  if (src) {
+    const evidence = original.trim() ? extractClaims(original).map((c) => ({ ...c, supported: true })) : [];
+    src.innerHTML = original.trim() ? highlight(original, evidence) : '';
+  }
+  if (total) {
+    total.innerHTML = claims && claims.length
+      ? `<span>Total grounded</span><span>${claims.length - unsupported.length} / ${claims.length}</span>`
+      : '';
+  }
+}
+
+const output = () => document.querySelector('.demo-output');
+
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 function render() {
@@ -17,6 +55,7 @@ function render() {
   const rewritten = $('in-rewritten').value;
   const gaugeFg = $('gauge-fg');
   const verdict = $('verdict');
+  output()?.classList.remove('is-checking');
 
   if (!rewritten.trim()) {
     $('gauge-value').textContent = '—';
@@ -25,6 +64,8 @@ function render() {
     verdict.className = 'verdict';
     $('rendered').innerHTML = '';
     $('claims').innerHTML = '';
+    setStamp('idle');
+    setReceipt(original, null, []);
     return null;
   }
 
@@ -38,24 +79,40 @@ function render() {
   if (!claims.length) {
     verdict.textContent = 'No factual claims found. Nothing to verify.';
     verdict.className = 'verdict ok';
+    setStamp('grounded');
   } else if (unsupported.length) {
     verdict.textContent = `${unsupported.length} invented ${unsupported.length === 1 ? 'fact' : 'facts'} caught out of ${claims.length} claims`;
-    verdict.className = 'verdict bad';
+    const partial = score >= 50;
+    verdict.className = partial ? 'verdict mid' : 'verdict bad';
+    setStamp(partial ? 'partial' : 'invented');
   } else {
     verdict.textContent = `All ${claims.length} claims are grounded in the original ✓`;
     verdict.className = 'verdict ok';
+    setStamp('grounded');
   }
+  setReceipt(original, claims, unsupported);
 
   $('rendered').innerHTML = highlight(rewritten, claims);
   const sorted = [...claims].sort((a, b) => Number(a.supported) - Number(b.supported));
   $('claims').innerHTML = sorted
-    .map((c) => `<li class="${c.supported ? 'ok' : 'bad'}"><span class="tag">${CLAIM_LABELS[c.type]}</span><span class="txt">${esc(c.text)}</span><span class="st">${c.supported ? '✓ supported' : '✗ not in original'}</span></li>`)
+    .map((c) => `<li class="${c.supported ? 'ok' : 'bad'}"><span class="tag">${CLAIM_LABELS[c.type]}</span><span class="txt">${esc(c.text)}</span><span class="st">${c.supported ? '✓ on the receipt' : '✗ not in original'}</span></li>`)
     .join('');
   return result;
 }
 
 let t = 0;
-const scheduleRender = () => { clearTimeout(t); t = setTimeout(render, 120); };
+const scheduleRender = () => {
+  output()?.classList.add('is-checking');
+  clearTimeout(t);
+  t = setTimeout(render, 120);
+};
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Manual "Check the receipts" button: same checker, with a short scan beat. */
+const checkNow = () => {
+  output()?.classList.add('is-checking');
+  clearTimeout(t);
+  t = setTimeout(render, reduceMotion ? 0 : 450);
+};
 
 function loadExample(ex, chips) {
   $('in-original').value = ex.original;
@@ -208,6 +265,7 @@ export function initDemo() {
   $('in-original').addEventListener('input', scheduleRender);
   $('in-rewritten').addEventListener('input', scheduleRender);
   $('btn-tailor').addEventListener('click', runTailor);
+  $('btn-check')?.addEventListener('click', checkNow);
 
   loadExample(EXAMPLES[0], chips);
 }
