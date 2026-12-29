@@ -1,5 +1,5 @@
 // AI mode: run a small open model in the browser with WebLLM (WebGPU),
-// then hand its output to the FactGuard checker.
+// then hand its output to the Resuground checker.
 const WEBLLM_URL = 'https://esm.run/@mlc-ai/web-llm';
 
 let webllm = null;
@@ -93,12 +93,12 @@ export async function tailor({ original, jd, onToken }) {
   return out;
 }
 
-/** Ask the model to remove the claims FactGuard flagged. */
+/** Ask the model to remove the claims Resuground flagged. */
 export async function repair({ unsupported, onToken }) {
   const list = unsupported.map((c) => `"${c.text}" (${c.type})`).join(', ');
   lastMessages.push({
     role: 'user',
-    content: `FactGuard found facts that are not in the original bullet: ${list}. Rewrite the bullet without them, using only facts from the original. Reply with the bullet only.`,
+    content: `Resuground found facts that are not in the original bullet: ${list}. Rewrite the bullet without them, using only facts from the original. Reply with the bullet only.`,
   });
   const out = await stream(lastMessages, onToken);
   lastMessages.push({ role: 'assistant', content: out });

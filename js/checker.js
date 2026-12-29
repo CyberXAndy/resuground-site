@@ -1,4 +1,4 @@
-// FactGuard Instant checker — a dependency-free JavaScript port of the
+// Resuground Instant checker — a dependency-free JavaScript port of the
 // rule-based fact checker. It extracts factual claims from a rewritten
 // resume bullet and checks each one against the original bullet.
 //

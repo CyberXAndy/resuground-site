@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FactGuard — Tailor resumes with AI. Invent nothing.</title>
-  <meta name="description" content="FactGuard is an LLM API that tailors resume bullets to a job description without inventing facts, plus an eval harness that detects hallucinated numbers, tools, employers, titles, and dates." />
+  <title>Resuground — Tailor resumes with AI. Invent nothing.</title>
+  <meta name="description" content="Resuground (resume + grounding) is an LLM API that tailors resume bullets to a job description without inventing facts, plus an eval harness that detects hallucinated numbers, tools, employers, titles, and dates." />
   <meta name="author" content="Andy Behbood" />
   <meta name="theme-color" content="#FFFDF7" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="FactGuard — Tailor resumes with AI. Invent nothing." />
+  <meta property="og:title" content="Resuground — Tailor resumes with AI. Invent nothing." />
   <meta property="og:description" content="An LLM API that tailors resume bullets to a job description without inventing facts, with an eval harness that catches hallucinated claims." />
   <meta property="og:image" content="assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="FactGuard: a resume bullet with invented facts struck out" />
+  <meta property="og:image:alt" content="Resuground: a resume bullet with invented facts struck out" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FactGuard — Tailor resumes with AI. Invent nothing." />
+  <meta name="twitter:title" content="Resuground — Tailor resumes with AI. Invent nothing." />
   <meta name="twitter:description" content="Grounded resume tailoring and hallucination detection. Try the live in-browser demo." />
   <meta name="twitter:image" content="assets/og-image.png" />
 
@@ -40,9 +40,9 @@
 
   <header class="nav" id="top">
     <div class="nav-pill">
-      <a class="brand" href="#top" aria-label="FactGuard home">
+      <a class="brand" href="#top" aria-label="Resuground home">
         <img src="favicon.svg" alt="" width="34" height="34" />
-        <span>FactGuard</span>
+        <span>Resuground</span>
       </a>
       <nav aria-label="Primary">
         <ul class="nav-links">
@@ -53,7 +53,7 @@
         </ul>
       </nav>
       <div class="nav-cta">
-        <a class="icon-btn" href="https://github.com/CyberXAndy/factguard" target="_blank" rel="noopener" aria-label="FactGuard on GitHub">
+        <a class="icon-btn" href="https://github.com/CyberXAndy/resuground" target="_blank" rel="noopener" aria-label="Resuground on GitHub">
           <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         </a>
         <a class="btn btn-lime btn-sm" href="#demo">Try it <span aria-hidden="true">↘</span></a>
@@ -67,10 +67,10 @@
       <div class="hero-copy">
         <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Open source <span class="sep" aria-hidden="true">✦</span> Grounded rewrites <span class="sep" aria-hidden="true">✦</span> Hallucination evals</p>
         <h1 class="reveal">Tailor every bullet.<br /><span class="hl">Invent <span class="hl-word">nothing.<svg class="squiggle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 16c18-10 30-10 48 0s30 10 48 0 30-10 48 0 30 10 48 0 30-10 48 0 30 10 48 0" /></svg></span></span></h1>
-        <p class="lede reveal">FactGuard is an LLM API that rewrites resume bullets to fit a job description while keeping every number, tool, employer, title, and date true to the original. Its eval harness measures exactly how often a model makes things up.</p>
+        <p class="lede reveal">Resuground is resume + grounding: an LLM API that rewrites resume bullets to fit a job description while keeping every number, tool, employer, title, and date true to the original. Its eval harness measures how often a model makes things up.</p>
         <div class="cta-row reveal">
           <a class="btn btn-primary" href="#demo">Try the live demo <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="https://github.com/CyberXAndy/factguard" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/CyberXAndy/resuground" target="_blank" rel="noopener">View on GitHub</a>
         </div>
         <ul class="hero-facts reveal" aria-label="Highlights">
           <li class="fact-lime"><strong>3</strong><span>endpoints</span></li>
@@ -79,7 +79,7 @@
         </ul>
       </div>
 
-      <div class="hero-visual reveal" aria-label="Animated example of FactGuard striking out invented facts">
+      <div class="hero-visual reveal" aria-label="Animated example of Resuground striking out invented facts">
         <div class="sticker sticker-burst" aria-hidden="true">
           <svg viewBox="0 0 120 120"><use href="#burst" /><text x="60" y="56" text-anchor="middle">NO</text><text x="60" y="78" text-anchor="middle">CAP</text></svg>
         </div>
@@ -90,7 +90,7 @@
         <div class="hero-card">
           <div class="device-top" aria-hidden="true">
             <span class="leds"><i></i><i></i><i></i></span>
-            <span class="device-id">FG-01 · bullet scanner</span>
+            <span class="device-id">RG-01 · bullet scanner</span>
           </div>
           <div class="hero-screen">
             <div class="card-top">
@@ -105,7 +105,7 @@
               Led a team of <span class="fab" data-tag="unsupported number">12</span> at <span class="fab" data-tag="unsupported employer">Google</span>, automating ops reporting with Python and <span class="fab" data-tag="unsupported tool">Kubernetes</span> to boost revenue <span class="fab" data-tag="unsupported metric">40%</span>.
             </p>
             <div class="card-top mt">
-              <span class="pill pill-ok">FactGuard</span>
+              <span class="pill pill-ok">Resuground</span>
               <span class="score-chip" id="hero-score">grounding 20%</span>
             </div>
             <p class="hero-fixed" id="hero-fixed">Automated ops reporting in Python for a four-person team, freeing analysts for higher-value work.</p>
@@ -149,9 +149,9 @@
           <svg class="sticker-spark mini" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" /></svg>
         </article>
         <article class="tile tile-lime tile-eval reveal">
-          <div class="tile-head"><span class="step-n">03</span><span class="endpoint-tag">factguard eval</span></div>
+          <div class="tile-head"><span class="step-n">03</span><span class="endpoint-tag">resuground eval</span></div>
           <h3>Evaluate</h3>
-          <p><code>factguard eval</code> runs the detector over a labeled set of planted fabrications and reports precision, recall, and F1, so you can compare models and prompts with numbers.</p>
+          <p><code>resuground eval</code> runs the detector over a labeled set of planted fabrications and reports precision, recall, and F1, so you can compare models and prompts with numbers.</p>
           <svg class="tile-art" viewBox="0 0 80 80" aria-hidden="true"><path d="M10 70h62" /><rect x="16" y="40" width="10" height="30" /><rect x="34" y="24" width="10" height="46" /><rect x="52" y="12" width="10" height="58" /></svg>
         </article>
         <article class="tile tile-paper tile-types reveal">
@@ -175,7 +175,7 @@
         <div class="section-head reveal">
           <p class="kicker kicker-lime"><span>⚡ Live demo</span></p>
           <h2>Catch invented facts, <span class="marker marker-coral">right in your browser.</span></h2>
-          <p class="muted">Instant mode runs the rule-based checker locally. AI mode downloads a small open model through WebGPU, tailors your bullet, and lets FactGuard audit the result. Nothing you type leaves this page.</p>
+          <p class="muted">Instant mode runs the rule-based checker locally. AI mode downloads a small open model through WebGPU, tailors your bullet, and lets Resuground audit the result. Nothing you type leaves this page.</p>
         </div>
 
         <div class="studio reveal">
@@ -295,7 +295,7 @@
       <div class="section-head reveal">
         <p class="kicker kicker-coral"><span>▲ Eval results</span></p>
         <h2>Measured, <span class="marker marker-butter">not promised.</span></h2>
-        <p class="muted">These numbers are computed live in your browser by running the Instant checker over a bundled set of <span id="eval-n">30</span> synthetic bullet pairs with hand-labeled planted fabrications — including hard cases it is expected to miss. It is the same scoring <code>factguard eval</code> reports.</p>
+        <p class="muted">These numbers are computed live in your browser by running the Instant checker over a bundled set of <span id="eval-n">30</span> synthetic bullet pairs with hand-labeled planted fabrications — including hard cases it is expected to miss. It is the same scoring <code>resuground eval</code> reports.</p>
       </div>
 
       <div class="bento bento-evals">
@@ -308,9 +308,9 @@
           <h3>Recall by claim type</h3>
           <ul class="bars" id="eval-bars"></ul>
         </div>
-        <div class="terminal reveal" aria-label="factguard eval output">
-          <div class="term-top"><i></i><i></i><i></i><span>factguard eval</span></div>
-          <pre id="eval-term"><code>$ factguard eval --set demo-synthetic
+        <div class="terminal reveal" aria-label="resuground eval output">
+          <div class="term-top"><i></i><i></i><i></i><span>resuground eval</span></div>
+          <pre id="eval-term"><code>$ resuground eval --set demo-synthetic
 running…</code></pre>
         </div>
         <div class="tile tile-butter tile-traps reveal">
@@ -330,7 +330,7 @@ running…</code></pre>
       <div class="section-head reveal">
         <p class="kicker kicker-cobalt"><span>⌘ API</span></p>
         <h2>Drop it into <span class="marker marker-lav">any pipeline.</span></h2>
-        <p class="muted">A small HTTP API you run yourself. The examples assume a local server on port 8000.</p>
+        <p class="muted">A small HTTP API you run yourself. Start it with <code>resuground serve</code> (pick a model with <code>RESUGROUND_PROVIDER</code>); the examples assume it is on port 8000.</p>
       </div>
 
       <div class="api-grid">
@@ -359,7 +359,7 @@ running…</code></pre>
         <h2>Ship AI features that <span class="marker marker-lime">tell the truth.</span></h2>
         <p class="muted">Clone the repo, run the eval, and see how your model scores.</p>
         <div class="cta-row center">
-          <a class="btn btn-primary" href="https://github.com/CyberXAndy/factguard" target="_blank" rel="noopener">Star on GitHub</a>
+          <a class="btn btn-primary" href="https://github.com/CyberXAndy/resuground" target="_blank" rel="noopener">Star on GitHub</a>
           <a class="btn btn-ghost" href="#demo">Back to the demo</a>
         </div>
       </div>
@@ -369,18 +369,19 @@ running…</code></pre>
   <footer class="footer">
     <div class="wrap">
       <div class="footer-top">
-        <a class="brand brand-light" href="#top"><img src="favicon.svg" alt="" width="30" height="30" /><span>FactGuard</span></a>
+        <a class="brand brand-light" href="#top"><img src="favicon.svg" alt="" width="30" height="30" /><span>Resuground</span></a>
         <ul class="footer-links">
           <li><a href="#how">How it works</a></li>
           <li><a href="#demo">Studio</a></li>
           <li><a href="#evals">Evals</a></li>
           <li><a href="#api">API</a></li>
-          <li><a href="https://github.com/CyberXAndy/factguard" target="_blank" rel="noopener">github.com/CyberXAndy/factguard</a></li>
+          <li><a href="https://github.com/CyberXAndy/resuground" target="_blank" rel="noopener">github.com/CyberXAndy/resuground</a></li>
         </ul>
       </div>
-      <p class="footer-giant" aria-hidden="true">FactGuard<span class="tm">✦</span></p>
+      <p class="footer-giant" aria-hidden="true">Resuground<span class="tm">✦</span></p>
       <div class="footer-bottom">
         <p>Built by Andy Behbood</p>
+        <p class="name-note">Resuground = resume + grounding: output stays tied to the source facts.</p>
         <p class="signoff">No facts were invented in the making of this website.</p>
       </div>
     </div>

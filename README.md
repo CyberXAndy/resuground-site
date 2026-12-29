@@ -1,13 +1,15 @@
-# FactGuard — showcase site
+# Resuground — showcase site
 
-The marketing and live-demo site for [FactGuard](https://github.com/CyberXAndy/factguard), an LLM API that tailors resume bullets to a job description without inventing facts, plus an eval harness that detects hallucinated claims.
+The marketing and live-demo site for [Resuground](https://github.com/CyberXAndy/resuground), an LLM API that tailors resume bullets to a job description without inventing facts, plus an eval harness that detects hallucinated claims.
+
+The name is **resume + grounding**. Grounding is the LLM-engineering term for keeping model output tied to source facts, which is exactly what the checker enforces: every claim in a rewrite has to be found in the original bullet.
 
 The site is plain static HTML, CSS, and JavaScript (ES modules). There is no build step and no `package.json`; it deploys to Cloudflare Pages as-is.
 
 ## What is on the page
 
 - **Hero** with an animated "bullet scanner" that flags invented facts one at a time and strikes them out, plus sticker art and a scrolling marquee.
-- **How it works**: a bento grid covering `POST /v1/tailor`, `POST /v1/verify`, `factguard eval`, the seven claim types, and the on-device privacy note.
+- **How it works**: a bento grid covering `POST /v1/tailor`, `POST /v1/verify`, `resuground eval`, the seven claim types, and the on-device privacy note.
 - **Live demo (Receipt Studio)**
   - The output stamps a verdict: *Grounded* (every claim is in the original), *Partly grounded* (some claims invented, at least half check out), or *Invented facts* (fewer than half check out). Below it, the "receipt" shows the original bullet with its evidence highlighted and lists every claim as on the receipt or not in the original.
   - *Instant mode*: a JavaScript port of the rule-based fact checker. It extracts numbers, percentages, money, dates, tools (from a tech-skill lexicon), job titles, and capitalized entities from a rewritten bullet, checks each against the original, highlights unsupported claims inline, and shows a grounding score. Works in every modern browser.
@@ -75,12 +77,12 @@ node scripts/check.mjs
 ### Option B: Direct upload with Wrangler
 
 ```bash
-npx wrangler pages deploy . --project-name factguard
+npx wrangler pages deploy . --project-name resuground
 ```
 
 ### After the first deploy
 
-- Open Graph tags use the relative path `assets/og-image.png`. Some social platforms require an absolute URL, so once the site has its final domain, change `og:image` and `twitter:image` in `index.html` to the full URL (for example `https://factguard.pages.dev/assets/og-image.png`).
+- Open Graph tags use the relative path `assets/og-image.png`. Some social platforms require an absolute URL, so once the site has its final domain, change `og:image` and `twitter:image` in `index.html` to the full URL (for example `https://resuground.pages.dev/assets/og-image.png`).
 - To use a custom domain, add it under the Pages project's **Custom domains** tab.
 
 ## Security headers
@@ -100,4 +102,4 @@ Both demo modes run entirely in the visitor's browser. Text typed into the demo 
 
 ## Credits
 
-Built by Andy Behbood. The FactGuard API and eval harness live at [github.com/CyberXAndy/factguard](https://github.com/CyberXAndy/factguard).
+Built by Andy Behbood. The Resuground API and eval harness live at [github.com/CyberXAndy/resuground](https://github.com/CyberXAndy/resuground).

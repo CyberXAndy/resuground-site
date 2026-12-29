@@ -1,4 +1,4 @@
-// Mirrors `factguard eval`: run the checker over a labeled set and score
+// Mirrors `resuground eval`: run the checker over a labeled set and score
 // fabrication detection at the claim level (precision / recall / F1).
 import { verify } from './checker.js';
 

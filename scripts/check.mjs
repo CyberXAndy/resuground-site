@@ -1,4 +1,4 @@
-// Quick sanity check for the static site. Not needed for deployment.
+// Quick sanity check for the Resuground static site. Not needed for deployment.
 // Usage: node scripts/check.mjs
 import { readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -37,4 +37,5 @@ if (clean && verify(clean.original, clean.rewritten).unsupported.length) {
   failed = true;
   console.error('clean example unexpectedly flagged');
 }
+console.log(failed ? 'resuground-site check: FAILED' : 'resuground-site check: all passed');
 process.exit(failed ? 1 : 0);

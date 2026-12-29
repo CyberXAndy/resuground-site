@@ -144,7 +144,7 @@ function setMode(next, chips) {
   $('demo-panel').setAttribute('aria-labelledby', next === 'ai' ? 'tab-ai' : 'tab-instant');
   document.querySelector('.ai-only').hidden = next !== 'ai';
   $('rewrite-label').innerHTML = next === 'ai'
-    ? 'AI rewrite <em>audited by FactGuard</em>'
+    ? 'AI rewrite <em>audited by Resuground</em>'
     : 'Rewritten bullet <em>edit me</em>';
   if (next === 'ai') {
     $('in-rewritten').value = '';
@@ -206,7 +206,7 @@ async function runTailor() {
     $('in-rewritten').value = out;
     const result = render();
     if (result && result.unsupported.length) {
-      notice(`FactGuard caught the model inventing ${result.unsupported.length} ${result.unsupported.length === 1 ? 'fact' : 'facts'}. <button class="chip" type="button" id="btn-repair">Ask the model to remove ${result.unsupported.length === 1 ? 'it' : 'them'}</button>`);
+      notice(`Resuground caught the model inventing ${result.unsupported.length} ${result.unsupported.length === 1 ? 'fact' : 'facts'}. <button class="chip" type="button" id="btn-repair">Ask the model to remove ${result.unsupported.length === 1 ? 'it' : 'them'}</button>`);
       $('btn-repair').addEventListener('click', () => runRepair(result.unsupported));
     } else if (result) {
       notice('Clean rewrite: every claim traces back to the original bullet.', 'info');

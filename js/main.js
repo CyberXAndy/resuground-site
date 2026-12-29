@@ -117,7 +117,7 @@ function initEvals() {
     })
     .join('\n');
   document.getElementById('eval-term').innerHTML =
-    `<code><span class="t-dim">$</span> factguard eval --set demo-synthetic\n` +
+    `<code><span class="t-dim">$</span> resuground eval --set demo-synthetic\n` +
     `<span class="t-dim">loaded ${r.cases} cases · detector=rules</span>\n\n` +
     `<span class="t-hi">  type      TP  FP  FN   prec  rec   f1</span>\n${rows}\n` +
     `<span class="t-dim">  ─────────────────────────────────────</span>\n` +
