@@ -28,6 +28,15 @@ function initReveal() {
   els.forEach((el) => io.observe(el));
 }
 
+/* ---------- Floating nav: deepen its shadow once the page scrolls ---------- */
+function initNav() {
+  const nav = document.querySelector('.nav');
+  if (!nav) return;
+  const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
 /* ---------- Hero animation ---------- */
 function initHero() {
   const fabs = [...document.querySelectorAll('#hero-line .fab')];
@@ -44,13 +53,19 @@ function initHero() {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const loop = async () => {
     for (;;) {
-      fabs.forEach((f) => f.classList.remove('flag', 'strike'));
+      fabs.forEach((f) => f.classList.remove('flag', 'strike', 'tip'));
       fixed.classList.remove('show');
       score.textContent = 'grounding 20%';
       score.classList.remove('good');
       await wait(1400);
-      for (const f of fabs) { f.classList.add('flag'); await wait(900); }
+      for (const f of fabs) {
+        // one label at a time so tooltips never stack on top of each other
+        fabs.forEach((x) => x.classList.remove('tip'));
+        f.classList.add('flag', 'tip');
+        await wait(900);
+      }
       await wait(400);
+      fabs.forEach((x) => x.classList.remove('tip'));
       for (const f of fabs) { f.classList.add('strike'); await wait(220); }
       await wait(500);
       fixed.classList.add('show');
@@ -240,6 +255,7 @@ function initCode() {
 }
 
 initReveal();
+initNav();
 initHero();
 initDemo();
 initEvals();
