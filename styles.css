@@ -372,7 +372,7 @@ p { margin: 0; }
   background-size: 18px 18px;
 }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-.hero-line { font-size: 1.15rem; line-height: 2.25; font-weight: 600; padding-top: 6px; }
+.hero-line { font-size: 1.15rem; line-height: 2.5; font-weight: 600; padding-top: 8px; }
 .fab {
   position: relative;
   border-radius: 6px;
@@ -391,7 +391,7 @@ p { margin: 0; }
   bottom: calc(100% + 2px);
   transform: translate(-50%, 4px) rotate(-3deg);
   white-space: nowrap;
-  font: 700 0.62rem var(--mono);
+  font: 700 0.6rem/1.5 var(--mono);
   text-transform: uppercase;
   color: var(--ink);
   background: var(--coral);
@@ -1225,7 +1225,7 @@ textarea:focus, select:focus { outline: none; background-color: #fffef0; box-sha
   .hero-visual { padding: 30px 6px 34px 4px; }
   .hero-card { transform: rotate(0.6deg); box-shadow: 6px 6px 0 var(--cobalt); }
   .hero-screen { padding: 16px; }
-  .hero-line { font-size: 1.02rem; }
+  .hero-line { font-size: 1.02rem; line-height: 2.8; }
   .sticker-burst { width: 74px; height: 74px; top: -4px; right: 8px; }
   .sticker-receipts { font-size: 0.95rem; padding: 5px 10px 4px; left: 0; bottom: 0; }
   .btn { padding: 0 20px; }
