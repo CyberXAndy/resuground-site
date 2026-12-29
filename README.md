@@ -134,29 +134,6 @@ Optional sanity check (syntax-checks every JS file, runs the examples and the ev
 node scripts/check.mjs
 ```
 
-### Deploy to Cloudflare Pages
-
-#### Option A: Git integration
-
-1. Push this directory to a GitHub or GitLab repository.
-2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and select the repository.
-3. Use these build settings:
-   - **Framework preset:** None
-   - **Build command:** *(leave empty)*
-   - **Build output directory:** `/`
-4. Click **Save and Deploy**.
-
-#### Option B: Direct upload with Wrangler
-
-```bash
-npx wrangler pages deploy . --project-name resuground
-```
-
-#### After the first deploy
-
-- Open Graph tags use the relative path `assets/og-image.png`. Some social platforms require an absolute URL, so once the site has its final domain, change `og:image` and `twitter:image` in `index.html` to the full URL (for example `https://resuground.pages.dev/assets/og-image.png`).
-- To use a custom domain, add it under the Pages project's **Custom domains** tab.
-
 ### Security headers
 
 `_headers` sets a Content Security Policy, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `Cross-Origin-Opener-Policy`. The policy is written so AI mode keeps working:
