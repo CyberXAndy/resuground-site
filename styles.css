@@ -1160,9 +1160,11 @@ textarea:focus, select:focus { outline: none; background-color: #fffef0; box-sha
 .footer-links a:hover { color: var(--lime); border-color: var(--lime); transform: rotate(-2deg); }
 .footer-giant {
   position: relative;
-  font: 800 clamp(3rem, 18.6vw, 17rem) var(--display);
+  /* "Resuground✦" is ~5.3em wide; 15.6vw keeps it inside the gutters at every width. */
+  font: 800 clamp(2.5rem, 15.6vw, 14.5rem) var(--display);
   letter-spacing: -0.045em;
   line-height: 0.82;
+  padding-bottom: 0.14em; /* room for the g descender above the dashed rule */
   margin: 48px 0 28px;
   color: var(--paper);
   white-space: nowrap;
@@ -1252,6 +1254,10 @@ textarea:focus, select:focus { outline: none; background-color: #fffef0; box-sha
   .icon-btn { width: 44px; height: 44px; }
   .eyebrow { font-size: 0.7rem; }
   .device-id { display: none; }
+  .footer-links a { font-size: 0.94rem; }
+  .nav-pill { gap: 6px; }
+  .brand { font-size: 1.04rem; gap: 6px; }
+  .brand .logo { width: 26px; height: 26px; }
   .seg button { font-size: 0.84rem; padding: 0 6px; white-space: nowrap; }
   .gauge-wrap { width: 128px; height: 128px; }
   .gauge-label strong { font-size: 1.9rem; }
