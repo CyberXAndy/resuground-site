@@ -1095,7 +1095,7 @@ textarea:focus, select:focus { outline: none; background-color: #fffef0; box-sha
 .code-tabs .copy { margin-left: auto; background: var(--lime); color: var(--ink); border-color: var(--ink); box-shadow: 2px 2px 0 var(--paper); }
 .code-tabs .copy:hover { background: var(--butter); color: var(--ink); transform: translate(-1px, -1px); }
 .code-tabs .copy:active { transform: translate(2px, 2px); box-shadow: none; }
-.code-tabs .copy.done { background: var(--ok); color: #fff; }
+.code-tabs .copy.done { background: var(--ok-ink); color: #fff; }
 .tok-s { color: var(--lime); } .tok-k { color: var(--lavender); } .tok-c { color: #a3a199; } .tok-f { color: var(--butter); }
 
 /* ---------- 13. CTA band ---------- */
