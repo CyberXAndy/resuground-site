@@ -23,7 +23,7 @@ The site is plain static HTML, CSS, and JavaScript (ES modules). There is no bui
 .
 ├── index.html          # Page markup, meta tags, Open Graph tags
 ├── styles.css          # All styles: design tokens, components, bento grids, motion, responsive rules
-├── favicon.svg         # Lime check-stamp mark (also used as the nav logo)
+├── favicon.svg         # Grounded-resume mark: a checked page wired to a ground symbol (inlined in nav and footer too)
 ├── _headers            # Cloudflare Pages security headers
 ├── assets/
 │   └── og-image.png    # 1200×630 social preview image
@@ -41,7 +41,7 @@ The site is plain static HTML, CSS, and JavaScript (ES modules). There is no bui
 
 ## Design
 
-The look is "playful editorial pop-tech": a warm paper background with a dot grid and grain, ink-black type, 2px ink borders with hard offset shadows that press in on click, and accents in cobalt, acid lime, coral, butter yellow, and lavender. Type is Bricolage Grotesque (display), Plus Jakarta Sans (body), and JetBrains Mono (labels, scores, code), loaded from Google Fonts. All sticker art is inline SVG; there are no image requests besides the favicon.
+The look is "playful editorial pop-tech": a warm paper background with a dot grid and grain, ink-black type, 2px ink borders with hard offset shadows that press in on click, and accents in cobalt, acid lime, coral, butter yellow, and lavender. Type is Bricolage Grotesque (display), Plus Jakarta Sans (body), and JetBrains Mono (labels, scores, code), loaded from Google Fonts. All sticker art is inline SVG; including the logo mark; there are no image requests besides the favicon.
 
 Motion (hero load, scroll reveals, the marquee, stamp and scanner effects) is turned off under `prefers-reduced-motion`. Layout breakpoints are 640px and 1024px, and the page is checked for horizontal overflow down to 320px wide.
 

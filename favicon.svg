@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FactGuard">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Resuground">
   <rect x="9" y="9" width="52" height="52" rx="15" fill="#141418"/>
   <rect x="3" y="3" width="52" height="52" rx="15" fill="#C8FF2E" stroke="#141418" stroke-width="4"/>
-  <path d="m16.5 30.5 8.5 8.5 16.5-18" fill="none" stroke="#141418" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M46 6.5l1.9 4.6 4.6 1.9-4.6 1.9L46 19.5l-1.9-4.6-4.6-1.9 4.6-1.9z" fill="#FF5A36" stroke="#141418" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M17.5 10h15.5l9 9v14H17.5z" fill="#FFFDF7" stroke="#141418" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M33 10v9h9z" fill="#FF5A36" stroke="#141418" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="m22 24.5 4 4 7.6-8.2" fill="none" stroke="#2F5BFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29.5 34v4.5" stroke="#141418" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M14.5 39.5h30M20 44.5h19M25 49.5h9" stroke="#141418" stroke-width="3.4" stroke-linecap="round"/>
 </svg>
