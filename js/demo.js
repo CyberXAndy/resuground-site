@@ -8,6 +8,7 @@ let mode = 'instant';
 let busy = false;
 let ai = null; // lazily imported ./ai.js
 let gpu = null; // cached WebGPU detection result
+let instantText = ''; // Instant-mode rewrite, kept while AI mode is open
 
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -60,6 +61,7 @@ function loadExample(ex, chips) {
   $('in-original').value = ex.original;
   $('in-jd').value = ex.jd;
   $('in-rewritten').value = mode === 'ai' ? '' : ex.rewritten;
+  instantText = ex.rewritten;
   chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.id === ex.id)));
   hideNotice();
   render();
@@ -74,6 +76,8 @@ function notice(html, kind = 'warn') {
 function hideNotice() { $('ai-notice').hidden = true; }
 
 function setMode(next, chips) {
+  if (next === mode) return;
+  if (next === 'ai') instantText = $('in-rewritten').value;
   mode = next;
   document.querySelectorAll('.seg [data-mode]').forEach((b) => {
     const on = b.dataset.mode === next;
@@ -92,7 +96,7 @@ function setMode(next, chips) {
   } else {
     const active = chips.find((c) => c.getAttribute('aria-pressed') === 'true');
     const ex = EXAMPLES.find((e) => e.id === active?.dataset.id);
-    if (ex && !$('in-rewritten').value.trim()) $('in-rewritten').value = ex.rewritten;
+    $('in-rewritten').value = instantText || ex?.rewritten || '';
   }
   render();
 }
